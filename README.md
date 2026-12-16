@@ -5,4 +5,4 @@ A clean, responsive personal portfolio website built with semantic HTML and cust
 
 Live Demo
 
-View it live: saleyon.github.io/personal-website
+View it live: [saleyon.github.io/personal-website](https://github.io)
