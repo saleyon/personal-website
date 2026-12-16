@@ -1,7 +1,7 @@
 
 # Personal Website
 
-A clean, responsive personal portfolio website built with semantic HTML and custom CSS. It showcases my background, experience, projects, and interests in a fast, lightweight layout.
+A clean, responsive personal website built with semantic HTML, custom CSS and JavaScript. It showcases my background, experience, projects, and interests in a fast, lightweight layout.
 
 ## Live Demo
 
