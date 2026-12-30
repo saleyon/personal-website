@@ -38,7 +38,7 @@
             <a href="mailto:desalewgashaye20@gmail.com">Email</a>
           </div>
         </div>
-        <form class="form" id="contact" data-email="desalewgashaye20@gmail.com">
+        <form class="form" id="contact" action="proccess_contact.php" method="POST">
           <h2>Send a message</h2>
           <label for="name">Your name</label>
           <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -47,7 +47,7 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
           <button class="button primary" type="submit">Send Message</button>
-          <p class="message" aria-live="polite">This form will send the message.</p>
+          <p class="message" aria-live="polite">Messages sent here are saved to the website database.</p>
         </form>
       </div>
     </div>
