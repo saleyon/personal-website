@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View messages submitted through the contact form.">
+  <title>Messages | Desalew Gashaye</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .messages-card { overflow: hidden; }
+    .messages-summary { margin: 0 0 18px; color: #4b5563; }
+    .table-wrap { overflow-x: auto; }
+    .messages-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .messages-table th, .messages-table td { padding: 14px 16px; border-bottom: 1px solid #d1ddd9; vertical-align: top; }
+    .messages-table th { color: #115e59; background: #f4f7f6; font-size: 0.9rem; }
+    .messages-table td { overflow-wrap: anywhere; }
+    .messages-table tr:last-child td { border-bottom: 0; }
+    .message-text { min-width: 260px; white-space: pre-wrap; }
+    .status { margin: 0; color: #4b5563; }
+    @media (max-width: 650px) {
+      .messages-table th, .messages-table td { padding: 11px 12px; }
+      .message-text { min-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header"><div class="container navbox">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a href="contact.html">Contact</a>
+      <a href="messages.html" aria-current="page">Messages</a>
+    </nav>
+  </div></header>
+  <main>
+    <section class="section light">
+      <div class="container">
+        <div class="heading">
+          <p class="eyebrow">CONTACT FORM INBOX</p>
+          <h1>Messages</h1>
+          <p>Messages submitted through the contact form, newest first.</p>
+        </div>
+        <section class="card messages-card" aria-label="Submitted messages">
+          <p class="messages-summary" id="summary">Loading messages…</p>
+          <div class="table-wrap">
+            <table class="messages-table">
+              <thead>
+                <tr><th scope="col">Received</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Message</th></tr>
+              </thead>
+              <tbody id="messages"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container">
+    <p class="copy">&copy; <span class="year"></span> Desalew Gashaye. All rights reserved.</p>
+  </div></footer>
+  <script src="script.js" defer></script>
+  <script>
+    const summary = document.getElementById('summary');
+    const rows = document.getElementById('messages');
+
+    fetch('messages_data.php', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('The message list could not be loaded.');
+        return response.json();
+      })
+      .then(function (data) {
+        const messages = data.messages || [];
+        summary.textContent = messages.length + (messages.length === 1 ? ' message' : ' messages');
+        if (messages.length === 0) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 4;
+          cell.textContent = 'No messages have been submitted yet.';
+          row.appendChild(cell);
+          rows.appendChild(row);
+          return;
+        }
+
+        messages.forEach(function (message) {
+          const row = document.createElement('tr');
+          [message.submitted_at, message.name, message.email, message.message].forEach(function (value, index) {
+            const cell = document.createElement('td');
+            cell.textContent = value || '';
+            if (index === 3) cell.className = 'message-text';
+            row.appendChild(cell);
+          });
+          rows.appendChild(row);
+        });
+      })
+      .catch(function (error) {
+        summary.textContent = error.message + ' Open this page through the local XAMPP server.';
+      });
+  </script>
+</body>
+</html>
