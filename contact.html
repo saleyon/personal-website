@@ -9,8 +9,8 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header"><div class="container nav-container">
-    <nav class="main-nav" aria-label="Main navigation">
+  <header class="header"><div class="container navbox">
+    <nav class="nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
@@ -21,41 +21,41 @@
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
   </div></header>
-  <main><section class="section section-light">
+  <main><section class="section light">
     <div class="container">
-      <div class="section-heading">
+      <div class="heading">
         <p class="eyebrow">LET’S CONNECT</p>
         <h1>Contact</h1>
         <p>For questions, opportunities, or collaboration, use the contact details below.</p>
       </div>
-      <div class="contact-grid">
+      <div class="contactgrid">
         <div>
           <h2>Find me online</h2>
           <p>Use one of these links to get in touch or see more of my work.</p>
-          <div class="social-links">
+          <div class="social">
             <a href="https://github.com/saleyon" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/saleyon/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:desalewgashaye20@gmail.com">Email</a>
           </div>
         </div>
-        <form class="contact-form" id="contact-form" data-email="desalewgashaye20@gmail.com">
+        <form class="form" id="contact" data-email="desalewgashaye20@gmail.com">
           <h2>Send a message</h2>
-          <label for="visitor-name">Your name</label>
-          <input type="text" id="visitor-name" name="name" placeholder="Enter your name" required>
-          <label for="visitor-email">Email address</label>
-          <input type="email" id="visitor-email" name="email" placeholder="Enter your email" required>
-          <label for="visitor-message">Message</label>
-          <textarea id="visitor-message" name="message" rows="5" placeholder="Write your message" required></textarea>
-          <button class="button button-primary" type="submit">Send Message</button>
-          <p class="form-message" id="form-message" aria-live="polite">This form will send the message.</p>
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+          <button class="button primary" type="submit">Send Message</button>
+          <p class="message" aria-live="polite">This form will send the message.</p>
         </form>
       </div>
     </div>
   </section>
 </main>
-  <footer class="site-footer">
-    <div class="container footer-content">
-    <p class="footer-bottom">&copy; <span class="current-year"></span> Desalew Gashaye. All rights reserved.</p>
+  <footer class="footer">
+    <div class="container">
+    <p class="copy">&copy; <span class="year"></span> Desalew Gashaye. All rights reserved.</p>
   </div>
 </footer>
 </body>
