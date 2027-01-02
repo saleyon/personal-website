@@ -75,7 +75,7 @@ a:hover {
 }
 
 .eyebrow {
-  color: #0f766e;
+  color: #0d7b7b;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 1.6px;
@@ -388,3 +388,44 @@ h3 {
     scroll-behavior: auto !important;
   }
 }
+.theme-button {
+  padding: 6px 12px;
+  border: 1px solid #0f766e;
+  border-radius: 8px;
+  color: #0f766e;
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.hobbies span { cursor: pointer; }
+.hobbies span.selected { color: #ffffff; background: #0f766e; }
+
+body.dark { background: #101817; color: #e5e7eb; }
+body.dark .header,
+body.dark .light { background: #101817; }
+body.dark .card,
+body.dark .form,
+body.dark .hobbies span:not(.selected),
+body.dark .secondary { background: #1a2624; }
+body.dark .form input,
+body.dark .form textarea { background: #101817; color: #e5e7eb; }
+body.dark .nav a,
+body.dark .hero h2,
+body.dark .intro,
+body.dark .about p,
+body.dark .card p,
+body.dark .card li,
+body.dark .card ul,
+body.dark .item div > p:last-child,
+body.dark .heading > p:last-child,
+body.dark .note,
+body.dark .message { color: #cbd5e1; }
+body.dark a:not(.button),
+body.dark .eyebrow,
+body.dark .place,
+body.dark .date,
+body.dark .secondary,
+body.dark .theme-button,
+body.dark .nav a[aria-current="page"] { color: #5eead4; }
